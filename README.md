@@ -1,2 +1,49 @@
-# joni-portfolio
-Personal portfolio website for me
+# Joni Hakala - IT Portfolio Website
+
+A modern, responsive personal portfolio website designed for an IT Specialist. The site features a professional dark mode aesthetic inspired by cybersecurity environments (HackTheBox), CSS Grid layouts, and optimized Javascript-driven image galleries.
+
+## Features
+
+* **Modern Dark UI:** Custom CSS variables for consistent dark mode styling.
+* **Responsive Design:** Fully responsive layouts using CSS Grid and Flexbox (Mobile/Tablet/Desktop).
+* **Project Randomizer:** The homepage project cards are shuffled randomly on every page refresh using a Fisher-Yates algorithm.
+* **Lazy Loading:** All images utilize `loading="lazy"` for high performance.
+* **Sub-Projects:**
+    * **Patterns Gallery:** A generated grid displaying 100 seamless textures.
+    * **AI Backgrounds:** A 5-column 4K wallpaper gallery with a hover overlay and "Copy Prompt" functionality.
+* **Linux Cheat Sheet:** A formatted text file (`komentoja.txt`) linked directly for quick reference.
+
+## 📂 Visual Tree View
+
+This structure is required for all links and scripts to function correctly.
+
+```text
+/ (Root Directory)
+│
+├── index.html            # Main Portfolio Homepage
+├── generic.html          # Contact Page
+├── style.css             # Master Stylesheet (Used by all pages)
+├── README.md             # This file
+├── komentoja.txt         # Linux Commands Reference
+│
+├── images/               # Main Portfolio Images
+│   ├── Joni_Hakala.jpg
+│   ├── favicon.ico
+│   ├── webptomp4.jpg
+│   ├── winoptimizer.jpg
+│   ├── ai_backgrounds.jpg
+│   └── portfolio01.jpg ... portfolio09.jpg
+│
+├── patterns/             # "Omat kuviotaustat" Project
+│   ├── index.html        # Patterns Gallery Script
+│   └── images/
+│       ├── dunttus_patterns_1.jpg ... 100.jpg  (Thumbnails)
+│       └── full_images/
+│           └── dunttus_patterns_1.jpg ... (Full 4K)
+│
+└── ai-backgrounds/       # "AI Backgrounds" Project
+    ├── backgrounds.html  # AI Gallery Script (with prompts)
+    └── images/
+        ├── ai_bg_1.jpg ... 25.jpg        (Thumbnails)
+        └── full_images/
+            └── ai_bg_1.jpg ... 25.jpg    (Full 4K)
