@@ -18,8 +18,6 @@ A modern, responsive personal portfolio website designed for an IT Specialist. T
 This structure is required for all links and scripts to function correctly.
 
 ```text
-/ (Root Directory)
-│
 ├── index.html            # Main Portfolio Homepage
 ├── generic.html          # Contact Page
 ├── style.css             # Master Stylesheet (Used by all pages)
