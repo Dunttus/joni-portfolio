@@ -1,6 +1,6 @@
 # Joni Hakala - IT Portfolio Website
-
-A modern, responsive personal portfolio website designed for an IT Specialist. The site features a professional dark mode aesthetic inspired by cybersecurity environments (HackTheBox), CSS Grid layouts, and optimized Javascript-driven image galleries.
+[External link to hosted site dunttus.com](https://dunttus.com)
+Personal portfolio website. The site features a professional dark mode aesthetic inspired by cybersecurity environments (HackTheBox), CSS Grid layouts, and optimized Javascript-driven image galleries.
 
 ## Features
 
