@@ -10,7 +10,7 @@ A modern, responsive personal portfolio website designed for an IT Specialist. T
 * **Lazy Loading:** All images utilize `loading="lazy"` for high performance.
 * **Sub-Projects:**
     * **Patterns Gallery:** A generated grid displaying 100 seamless textures.
-    * **AI Backgrounds:** A 5-column 4K wallpaper gallery with a hover overlay and "Copy Prompt" functionality.
+    * **AI Backgrounds:** Test image gallery with a hover overlay and "Copy Prompt" functionality.
 * **Linux Cheat Sheet:** A formatted text file (`komentoja.txt`) linked directly for quick reference.
 
 ## 📂 Visual Tree View
