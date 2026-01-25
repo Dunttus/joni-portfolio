@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dunttus Patterns | Joni Hakala</title>
+    <meta name="description" content="Free background patterns and textures by Dunttus.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: #161b22;
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --primary: #2dba4e;
+            --primary-hover: #26a243;
+            --border: #30363d;
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: all 0.2s ease; }
+        img { max-width: 100%; display: block; }
+
+        /* Layout Utilities */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 17, 21, 0.95);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--text-main); }
+        .nav-links { list-style: none; }
+        .nav-links a { font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+        .nav-links a:hover { color: var(--primary-hover); }
+
+        /* Header */
+        .header-section { text-align: center; padding: 4rem 0 2rem; }
+        .header-section h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .header-section p { color: var(--text-muted); }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            /* Creates responsive columns approx 200px wide */
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0 4rem;
+        }
+
+        .gallery-item {
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: var(--card-bg);
+            /* Forces the box to have height even if image is broken (16:9 ratio) */
+            aspect-ratio: 16 / 9; 
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            background-color: #222; /* Placeholder color while loading */
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(45, 186, 78, 0.2);
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        /* Broken Image Fallback Text */
+        .gallery-item img::after {
+            content: "Image not found";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #222;
+            color: #666;
+            text-align: center;
+            padding-top: 35%;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">JH.</a>
+            <ul class="nav-links">
+                <li><a href="../index.html"><i class="fas fa-arrow-left"></i> Takaisin Portfolioon</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="header-section">
+        <div class="container">
+            <h1>Dunttus Patterns</h1>
+            <p>Ilmaisia taustakuvioita ja tekstuureja (1-100).</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="gallery" class="gallery-grid">
+                </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Joni Hakala.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const gallery = document.getElementById('gallery');
+            const totalImages = 100;
+
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 1; i <= totalImages; i++) {
+                
+                // 1. Filename construction (e.g., dunttus_patterns_1.jpg)
+                const fileName = `dunttus_patterns_${i}.jpg`;
+                
+                // 2. Paths - Adjusted to match your original structure
+                // Thumbnail is typically in root images folder based on your old code
+                const thumbPath = `images/${fileName}`; 
+                // Full image is in the subfolder
+                const fullPath = `images/full_images/${fileName}`;
+                
+                // 3. Create the Link (Anchor)
+                const link = document.createElement('a');
+                link.href = fullPath;
+                link.className = 'gallery-item';
+                link.target = "_blank"; // Opens in new tab
+                link.title = `Click to view full size: ${fileName}`;
+                
+                // 4. Create the Image
+                const img = document.createElement('img');
+                img.src = thumbPath;
+                img.alt = `Pattern ${i}`;
+                img.loading = "lazy"; // Optimization: Load as user scrolls
+                
+                // We do NOT hide the link on error anymore.
+                // You will see a box with a broken image icon if the path is wrong,
+                // which helps you verify the file name.
+
+                link.appendChild(img);
+                fragment.appendChild(link);
+            }
+
+            gallery.appendChild(fragment);
+        });
+    </script>
+</body>
+</html>

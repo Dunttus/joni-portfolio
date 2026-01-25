@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ota yhteyttä | Joni Hakala</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">JH.</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Projektit</a></li>
+                <li><a href="generic.html" class="highlight">Ota yhteyttä</a></li>
+                <li>
+                    <a href="https://github.com/Dunttus" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/dunttus/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main style="padding-top: 4rem; padding-bottom: 4rem; min-height: 80vh;">
+        <div class="container">
+            
+            <h2 class="section-title">Ota yhteyttä</h2>
+
+            <article class="card featured">
+                
+                <div class="card-img-wrapper" style="height: auto; min-height: 400px;">
+                    <img src="images/Joni_Hakala.jpg" alt="Joni Hakala" style="height: 100%; object-fit: cover;">
+                </div>
+                
+                <div class="card-content">
+                    <h3>Yhteystiedot</h3>
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Sähköposti</h4>
+                        <p style="font-size: 1.1rem; color: var(--text-main);">joni.hakala92@outlook.com</p>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Social</h4>
+                        <div class="card-actions">
+                            <a href="https://github.com/Dunttus" target="_blank" class="btn btn-outline">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                            <a href="https://www.linkedin.com/in/dunttus/" target="_blank" class="btn btn-outline">
+                                <i class="fab fa-linkedin-in"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Joni Hakala.</p>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Backgrounds | Joni Hakala</title>
+    <meta name="description" content="25 AI Generated 4K Wallpapers.">
+    
+    <link rel="stylesheet" href="../style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- PAGE SPECIFIC STYLES --- */
+        
+        .container { 
+            max-width: 1600px !important; 
+        }
+
+        .header-section { 
+            text-align: center; 
+            padding: 4rem 0 2rem; 
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+        .header-section h1 { 
+            font-size: 2.5rem; 
+            margin-bottom: 1rem; 
+            color: var(--text-main);
+        }
+        .header-section p { 
+            color: var(--text-muted); 
+            font-size: 1.1rem; 
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .gallery-item {
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: var(--card-bg);
+            aspect-ratio: 16 / 9; 
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            background-color: #222;
+        }
+
+        /* --- PROMPT TEXT BOX STYLES --- */
+        .prompt-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 17, 21, 0.95);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+            border-top: 2px solid var(--primary);
+            cursor: default;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .prompt-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        /* COPY BUTTON STYLES */
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .prompt-overlay p {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.4;
+            user-select: text;
+            
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Hover Effects */
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(45, 186, 78, 0.2);
+            z-index: 10;
+        }
+        
+        .gallery-item:hover img { 
+            transform: scale(1.05); 
+        }
+
+        .gallery-item:hover .prompt-overlay {
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 1100px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 800px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 500px) { .gallery-grid { grid-template-columns: repeat(1, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">JH.</a>
+            <ul class="nav-links">
+                <li><a href="../index.html"><i class="fas fa-arrow-left"></i> Takaisin Portfolioon</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="header-section">
+        <div class="container">
+            <h1>AI Generated Images</h1>
+            <p>Artificial intelligence image test prompts. Open full image and dragit to Comfy Ui for standard Flux2 dev workflow.</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="gallery" class="gallery-grid">
+                </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Joni Hakala.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const gallery = document.getElementById('gallery');
+            const totalImages = 25; 
+            const baseName = "ai_bg"; 
+
+            // --- PROMPT CONFIGURATION ---
+            // Add specific prompts for specific image numbers here.
+            // Format:  ImageNumber : "Your prompt text",
+            const imagePrompts = {
+                1: "A hyper-realistic close-up portrait of a female astronaut inside a helmet, reflections of the earth and stars visible on the glass visor. Her face is illuminated by the soft blue glow of dashboard lights. Extremely detailed skin texture, pores visible, stray hairs floating in zero gravity. Shot on IMAX 70mm, 85mm lens, f/1.8 aperture for shallow depth of field. Cinematic lighting, teal and orange color grading, emotional atmosphere, 8k resolution, raw photography style.",
+                2: "A dramatic Baroque oil painting of a chaotic banquet hall in the 17th century. A table overflowing with rotting fruit, spilled wine, and golden goblets. Strong Chiaroscuro lighting with deep shadows and bright highlights in the style of Caravaggio and Rembrandt. Heavy impasto brushwork, visible canvas texture, cracked varnish, rich dark color palette of deep reds, golds, and blacks. Museum quality masterpiece.",
+                3: "A sprawling rusticgold and white city built into the side of a massive waterfall. Art Nouveau architecture made of white marble and gold glass, integrated with lush hanging gardens and cascading water. Wide-angle drone shot, aerial view, golden hour sunlight piercing through mist, volumetric fog, rainbows forming in the spray. Dreamy, utopian atmosphere, intricate details, Unreal Engine 5 render, architectural digest style.",
+                4: "A high-speed macro photograph of an ornate, baroque chalice mid-destruction. The base of the chalice is solid, oxidized bronze. The stem is actively melting into splashing, molten gold liquid. The bowl of the chalice is instantaneously sublimating into swirling, colorful metallic vapor and smoke. All three states (solid, liquid, gas) coexist and interact furiously. Frozen motion, intense heat distortion, flying embers, highly detailed textural transitions, dramatic studio lighting, 8k resolution.",
+                5: "An underwater photograph of a sprawling coral reef where every element is a fusion of biology and clockwork machinery. Brain coral made of polished copper gears, sea fans constructed from fiber optic cables glowing with bioluminescence, and mechanical fish with translucent glass scales swimming through anemones made of rusted springs. Volumetric underwater lighting, caustic light patterns on the sandy floor, murky depths, extreme textural detail, oxidized metal patina mixed with organic slime.",
+                6: "A surreal, sweeping landscape view of an infinite city built entirely from massive, calcified animal bones and spiraling nautilus shells. The architecture is recursive; giant cathedral-sized skulls contain smaller bone-cities within their eye sockets, repeating infinitely downward in scale. Ancient, weathered bone texture, moss growth in crevices, foggy atmosphere obscuring the distant horizon, cinematic lighting from a dying sun, H.R. Giger meets Gaudi aesthetic.",
+                7: "A surreal portrait of an elderly person whose physical body is crumbling away like dry, ancient parchment paper, transforming into a swirling nebula of cosmic dust and stars. Where their face should be is an open wormhole portal showing a completely different reality: a sunny 1950s suburban street. The light from the sunny 1950s portal is casting harsh daylight onto the crumbling cosmic paper texture of the subject’s neck and shoulders. Film grain, Kodak Portra 800, conceptual art masterpiece, extremely detailed texture transition.",
+                8: "A surreal, high-speed macro photograph of a sculpture made of flowing water that is simultaneously actively burning with intense blue and orange flames. The fiery water is held by two hands formed from swirling, semi-transparent cigarette smoke. The water is splashing and freezing mid-air into ice shards as it burns. The setting is inside a vacuum chamber. Complex refractions through water and ice, subsurface scattering in the smoke, thermal dynamics simulation, explosive energy, dramatic rim lighting, frozen motion, phase one camera system.",
+                9: "A grandiose Baroque oil painting depicting an Eldritch horror entity attending a 17th-century masquerade ball. The entity is a swirling mass of eyes and tentacles wearing an elaborate velvet tuxedo with gold embroidery. The human guests are frozen in terror. Heavy Chiaroscuro lighting, deep shadows, rich dark palette of crimson, gold, and abyss black. Painted in the style of Caravaggio blended with H.R. Giger. Visible canvas grain, cracked varnish, thick impasto brushwork, dramatic composition, sinister atmosphere.",
+                10: "A hyper-detailed mixed-media portrait of a gothic punk Japanese woman. Her face retains a realistic natural skin tone, contrasting sharply with the surrounding environment rendered in a violent yellow and black artistic style. The image is a clash of textures: smooth photorealistic skin meets impasto fluid dynamic brushwork and razor-sharp hard-edged digital painting. Dark and red tattoo in Japanese mythology folklore style are inked onto her neck. The composition is a hybrid of flat Ukiyo-e woodblock prints and deep Cyberpunk 2077 realism. Dramatic rim lighting catches the sharp angles of her katana and clothing. The background is an abstract, hard vertical split of crimson red and sulfur yellow. 32K resolution, immensely detailed art.",
+                11: "A hyper-realistic landscape photograph of an impossible supercell thunderstorm. A massive tornado vortex is touching down, but the funnel is composed entirely of swirling fire, magma, and volcanic ash. It is surrounded by a blizzard of falling ice shards and snow. Lightning bolts strike the fire tornado, causing steam explosions. Volumetric atmosphere, extreme weather event, raw power, thermal contrast, 8k resolution, raw photography style.",
+                12: "A macro photograph of a plush teddy bear sculpture, where the fur is constructed entirely from thousands of tiny, jagged shards of broken sea glass (greens, blues, browns) glued together chaotically. The eyes are polished marbles. Bright, natural sunlight backlighting the object, creating intense refraction, prismatic effects, and dangerous-looking textures. Extremely high detail, shallow depth of field, tactile realism.",
+                13: "A surreal underwater photograph of a colossal, translucent ghost whale swimming in the deep ocean. Inside its transparent body cavity is a fully contained, thriving bioluminescent rainforest ecosystem with glowing miniature trees, tiny glowing birds, and foggy micro-climates. The whale's skin exhibits strong subsurface scattering. Murky deep-sea environment, ethereal light sources from within, National Geographic fantasy style.",
+                14: "An architectural photograph of an infinite, Penrose-style stairwell built from raw, weathered concrete in a brutalist style. The stairs loop back onto themselves, defying gravity, with faceless figures walking on ceilings, walls, and floors simultaneously. Stark, high-contrast monochrome lighting creating long, geometric shadows. Dizzying perspective, mathematical paradox, highly detailed concrete",
+                15: "A close-up photograph of an antique mason jar submerged in a clear mountain river. The jar is packed tightly with thousands of hyper-active fireflies creating intense yellow-green light. This light must pass through the glass jar, refract through the turbulent river water, and cast complex moving caustic patterns onto the colorful riverbed stones below. Long exposure, vibrant colors, fluid dynamics, light physics test.",
+                16: "A high-speed macro photograph of a transparent glass sphere filled with liquid nitrogen, which is currently shattering upon impact with a pool of molten lavender honey. The shards of glass are frozen in mid-air, refracting the orange glow of the honey, while the nitrogen is flash-boiling into a violent, turbulent violet cloud. Inside the boiling vapor, tiny edible gold flakes are suspended in a perfect Fibonacci spiral. Cinematic studio lighting with extreme contrast, ray-traced reflections on the honey surface, 8k, hyper-detailed fluid dynamics simulation, shot on Phase One XF.",
+                17: "A high-speed macro photograph of a person's face being formed by swirling, thick black and gold ink suspended in clear water. The ink filaments are fine like silk threads, defining the eyes and lips with sharp precision. Cinematic studio lighting from the side to create deep contrast, volumetric shadows within the liquid, 8k, extremely sharp focus, minimalist white background, hyper-realistic fluid dynamics.",
+                18: "Extreme macro photography of a human eye where the iris has been replaced by an incredibly intricate, multi-layered brass clockwork mechanism. Tiny gears, escapements, and hairsprings are visible moving within the ocular cavity. The pupil is a deep obsidian lens. Natural light hitting the eye from the side, creating realistic specular highlights on the metal and wetness on the cornea. Hasselblad H6D, 100mm macro lens, f/2.8, hyper-detailed.",
+                19: "An extreme macro photograph of an ancient, baroque-style human skull carved from a single block of dark walnut wood. The carving is incredibly dense; entire miniature scenes of danse macabre (skeletons dancing) are carved into the eye sockets, nasal cavity, and jawline. The rich wood grain texture, tool marks, and aged patina are highly visible. Natural side lighting from a window to emphasize the deep relief carving.",
+                20: "High-speed macro photography capturing the exact moment a rose, frozen in liquid nitrogen, is dropped onto a black granite surface and shatters into thousands of crystal shards. The petals and stem are rigid, covered in frost, and exploding outwards. Vapors of cold gas are curling around the impact zone. Frozen motion, extremely sharp focus on the ice crystals, dramatic high-contrast lighting.",
+                21: "A raw, unfiltered smartphone selfie taken at arm's length by a woman in her late 20s, exhausted but smiling after a long hike. She is at a mountain summit during golden hour. Sweat beads, natural freckles, sun-weathered skin texture, and stray hairs are highly visible. The low sun is directly behind her head, creating a massive, authentic lens flare and blowing out part of the sky. The background is a rugged mountain range (Dolomites) under warm light. Her thumb is partially visible in the bottom right corner of the frame. The image has slight digital noise in the shadows, natural, un-graded colors, and the shallow depth of field typical of a front-facing phone camera. Shot on an iPhone 12 Pro. Authenticity over perfection.",
+                22: "A candid smartphone selfie taken at arm's length by a man in his late 40s with a heavy, graying beard, sitting in the driver's seat of an old work truck. His face is weathered, with highly visible pores, sun damage, and dirt smudges on his cheek and forehead. He is wearing a worn baseball cap backward and a high-visibility vest over a hoodie, squinting slightly and giving a tired, genuine half-smile into the camera. The late afternoon sunlight streams through the dirty driver's side window, catching the dust in the air and highlighting the texture of his skin and stubble. The photo has the specific color science and slightly wide-angle distortion of a Samsung Galaxy S23 front camera, with natural background blur showing a construction site and slight digital noise in the shadows of the cab.",
+                23: "A high-resolution macro photograph of a rocks glass filled with aged bourbon and a single large, hand-cut clear ice cube. The outside of the glass is heavily covered in cold condensation droplets of varying sizes, some streaking down. The focus is on the ice cube, showing internal cracks and bubbles. The amber liquid refracts the light and the wood grain of the table beneath it. Studio rim lighting to highlight the wet edges.",
+                24: "A wide-angle landscape photograph of Abraham Lake in winter. The surface of the frozen lake is a complex tapestry of stacked, frozen methane bubbles trapped beneath thick, clear blue ice, alongside deep white stress cracks. The low winter sun at sunrise casts warm, golden light across the slick ice surface, creating long shadows and specular highlights. Snow-dusted Canadian Rocky Mountains surround the lake. The focus must be extremely sharp on the immediate foreground ice textures.",
+                25: "A documentary-style photograph of a cluttered, well-used workbench in a garage. The surface is covered in a chaotic assortment of old tools, rusted screws in jars, oil stains, sawdust, and half-finished projects. Natural light streams in from a dirty window covered in cobwebs. Every surface shows wear, scratches, and grime. The depth of field is relatively shallow, focusing on a rusty vice clamp in the foreground. It must feel authentically disorganized, not artificially placed."
+            };
+
+            // This text is used if an image number is NOT found in the list above
+            const defaultPrompt = "AI Generated 4K Wallpaper, high quality, detailed texture.";
+            // ----------------------------
+
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 1; i <= totalImages; i++) {
+                
+                const fileName = `${baseName}_${i}.jpg`;
+                const thumbPath = `images/${fileName}`; 
+                const fullPath = `images/full_images/${fileName}`;
+                
+                // Determine the prompt text for this specific image
+                // If specific text exists, use it. Otherwise, use default.
+                const currentPrompt = imagePrompts[i] || defaultPrompt;
+
+                const link = document.createElement('a');
+                link.href = fullPath;
+                link.className = 'gallery-item';
+                link.target = "_blank";
+                link.title = `View full 4K: ${fileName}`;
+                
+                // 1. Create Image
+                const img = document.createElement('img');
+                img.src = thumbPath;
+                img.alt = `AI Background ${i}`;
+                img.loading = "lazy"; 
+                
+                img.onerror = function() {
+                    this.style.opacity = "0.3";
+                };
+
+                // 2. Create Prompt Box Container
+                const promptDiv = document.createElement('div');
+                promptDiv.className = 'prompt-overlay';
+
+                // 3. Create Header (Label + Copy Button)
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'prompt-header';
+
+                const label = document.createElement('span');
+                label.className = 'prompt-label';
+                label.textContent = 'Prompt';
+
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                copyBtn.title = "Copy prompt to clipboard";
+
+                // COPY FUNCTIONALITY
+                copyBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    navigator.clipboard.writeText(currentPrompt).then(() => {
+                        const originalContent = copyBtn.innerHTML;
+                        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                        copyBtn.style.borderColor = 'var(--primary)';
+                        copyBtn.style.color = 'var(--primary)';
+                        
+                        setTimeout(() => {
+                            copyBtn.innerHTML = originalContent;
+                            copyBtn.style.borderColor = '';
+                            copyBtn.style.color = '';
+                        }, 2000);
+                    });
+                });
+
+                headerDiv.appendChild(label);
+                headerDiv.appendChild(copyBtn);
+
+                // 4. Create Prompt Text Paragraph
+                const pText = document.createElement('p');
+                pText.textContent = currentPrompt;
+
+                // 5. Assemble
+                promptDiv.appendChild(headerDiv);
+                promptDiv.appendChild(pText);
+
+                link.appendChild(img);
+                link.appendChild(promptDiv);
+                fragment.appendChild(link);
+            }
+
+            gallery.appendChild(fragment);
+        });
+    </script>
+</body>
+</html>
