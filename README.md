@@ -1,6 +1,6 @@
 # Joni Hakala - IT Portfolio Website
 [External link to hosted site dunttus.com](https://dunttus.com)
-Personal portfolio website. The site features a professional dark mode aesthetic inspired by cybersecurity environments (HackTheBox), CSS Grid layouts, and optimized Javascript-driven image galleries.
+Personal portfolio website. The site features a professional dark mode aesthetic inspired by cybersecurity environments (HackTheBox), CSS Grid layouts, and optimized Javascript-driven image galleries. Site mapping script for robots.txt: [dunttus/webhosting-scipts/generate_sitemap.sh](https://github.com/Dunttus/webhosting-scripts/blob/main/generate_sitemap.sh)
 
 ## Features
 
@@ -23,6 +23,7 @@ This structure is required for all links and scripts to function correctly.
 ├── style.css             # Master Stylesheet (Used by all pages)
 ├── README.md             # This file
 ├── komentoja.txt         # Linux Commands Reference
+├── robots.txt         # Linux Commands Reference
 │
 ├── images/               # Main Portfolio Images
 │   ├── Joni_Hakala.jpg
