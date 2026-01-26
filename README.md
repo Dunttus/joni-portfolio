@@ -23,7 +23,7 @@ This structure is required for all links and scripts to function correctly.
 ├── style.css             # Master Stylesheet (Used by all pages)
 ├── README.md             # This file
 ├── komentoja.txt         # Linux Commands Reference
-├── robots.txt         # Linux Commands Reference
+├── robots.txt            # robots for robots
 │
 ├── images/               # Main Portfolio Images
 │   ├── Joni_Hakala.jpg
@@ -38,11 +38,11 @@ This structure is required for all links and scripts to function correctly.
 │   └── images/
 │       ├── dunttus_patterns_1.jpg ... 100.jpg  (Thumbnails)
 │       └── full_images/
-│           └── dunttus_patterns_1.jpg ... (Full 4K)
+│           └── dunttus_patterns_1.jpg ...
 │
 └── ai-backgrounds/       # "AI Backgrounds" Project
     ├── backgrounds.html  # AI Gallery Script (with prompts)
     └── images/
         ├── ai_bg_1.jpg ... 25.jpg        (Thumbnails)
         └── full_images/
-            └── ai_bg_1.jpg ... 25.jpg    (Full 4K)
+            └── ai_bg_1.jpg ... 25.jpg
