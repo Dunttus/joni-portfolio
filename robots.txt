@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /junk/
+
+# Optimize Image Crawling for your Portfolio
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /patterns/images/
+Allow: /ai-backgrounds/images/
+
+# Sitemaps (We will create this next)
+Sitemap: https://dunttus.com/sitemap.xml
