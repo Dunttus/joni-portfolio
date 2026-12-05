@@ -6,6 +6,9 @@
     <title>Dunttus Patterns | Joni Hakala</title>
     <meta name="description" content="Free background patterns and textures by Dunttus.">
     
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
@@ -13,46 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* --- CSS STYLES --- */
-        :root {
-            --bg-color: #0f1115;
-            --card-bg: #161b22;
-            --text-main: #e6edf3;
-            --text-muted: #8b949e;
-            --primary: #2dba4e;
-            --primary-hover: #26a243;
-            --border: #30363d;
-            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: var(--font-stack);
-            line-height: 1.6;
-        }
-
-        a { text-decoration: none; color: inherit; transition: all 0.2s ease; }
-        img { max-width: 100%; display: block; }
-
-        /* Layout Utilities */
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-        /* Navbar */
-        .navbar {
-            background: rgba(15, 17, 21, 0.95);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 1rem 0;
-            backdrop-filter: blur(10px);
-        }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-weight: 800; font-size: 1.5rem; color: var(--text-main); }
-        .nav-links { list-style: none; }
+        /* --- PAGE SPECIFIC STYLES --- */
         .nav-links a { font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
         .nav-links a:hover { color: var(--primary-hover); }
 
@@ -109,22 +73,13 @@
             padding-top: 35%;
             font-size: 0.8rem;
         }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem 0;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-        }
     </style>
 </head>
 <body>
 
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">JH.</a>
+            <a href="../index.html" class="logo">JH.</a>
             <ul class="nav-links">
                 <li><a href="../index.html"><i class="fas fa-arrow-left"></i> Takaisin Portfolioon</a></li>
             </ul>
@@ -174,6 +129,7 @@
                 link.href = fullPath;
                 link.className = 'gallery-item';
                 link.target = "_blank"; // Opens in new tab
+                link.rel = "noopener noreferrer";
                 link.title = `Click to view full size: ${fileName}`;
                 
                 // 4. Create the Image

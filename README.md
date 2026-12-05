@@ -24,17 +24,15 @@ This structure is required for all links and scripts to function correctly.
 ├── README.md             # This file
 ├── komentoja.txt         # Linux Commands Reference
 ├── robots.txt            # robots for robots
+├── sitemap.xml           # XML Sitemap
 │
 ├── images/               # Main Portfolio Images
 │   ├── Joni_Hakala.jpg
-│   ├── favicon.ico
-│   ├── webptomp4.jpg
-│   ├── winoptimizer.jpg
-│   ├── ai_backgrounds.jpg
-│   └── portfolio01.jpg ... portfolio09.jpg
+│   ├── favicon.svg
+│   └── portfolio01.jpg ... portfolio12.jpg
 │
 ├── patterns/             # "Omat kuviotaustat" Project
-│   ├── index.html        # Patterns Gallery Script
+│   ├── patterns.html     # Patterns Gallery Script
 │   └── images/
 │       ├── dunttus_patterns_1.jpg ... 100.jpg  (Thumbnails)
 │       └── full_images/

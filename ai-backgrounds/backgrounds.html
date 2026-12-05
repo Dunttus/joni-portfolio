@@ -6,6 +6,7 @@
     <title>AI Backgrounds | Joni Hakala</title>
     <meta name="description" content="25 AI Generated 4K Wallpapers.">
     
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,7 +155,7 @@
 
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="#" class="logo">JH.</a>
+            <a href="../index.html" class="logo">JH.</a>
             <ul class="nav-links">
                 <li><a href="../index.html"><i class="fas fa-arrow-left"></i> Takaisin Portfolioon</a></li>
             </ul>
@@ -164,7 +165,7 @@
     <header class="header-section">
         <div class="container">
             <h1>AI Generated Images</h1>
-            <p>Artificial intelligence image test prompts. Open full image and dragit to Comfy Ui for standard Flux2 dev workflow.</p>
+            <p>Artificial intelligence image test prompts. Open full image and drag it to ComfyUI for standard Flux2 dev workflow.</p>
         </div>
     </header>
 
@@ -238,6 +239,7 @@
                 link.href = fullPath;
                 link.className = 'gallery-item';
                 link.target = "_blank";
+                link.rel = "noopener noreferrer";
                 link.title = `View full 4K: ${fileName}`;
                 
                 // 1. Create Image
@@ -272,18 +274,39 @@
                     e.preventDefault();
                     e.stopPropagation();
 
-                    navigator.clipboard.writeText(currentPrompt).then(() => {
+                    const showCopied = () => {
                         const originalContent = copyBtn.innerHTML;
                         copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
                         copyBtn.style.borderColor = 'var(--primary)';
                         copyBtn.style.color = 'var(--primary)';
-                        
+
                         setTimeout(() => {
                             copyBtn.innerHTML = originalContent;
                             copyBtn.style.borderColor = '';
                             copyBtn.style.color = '';
                         }, 2000);
-                    });
+                    };
+
+                    const fallbackCopy = () => {
+                        const textarea = document.createElement('textarea');
+                        textarea.value = currentPrompt;
+                        textarea.setAttribute('readonly', '');
+                        textarea.style.position = 'fixed';
+                        textarea.style.opacity = '0';
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        const ok = document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        if (ok) {
+                            showCopied();
+                        }
+                    };
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(currentPrompt).then(showCopied).catch(fallbackCopy);
+                    } else {
+                        fallbackCopy();
+                    }
                 });
 
                 headerDiv.appendChild(label);
